@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  auth-service:
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/testik
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=Aidosmaidos2003123
+      - JWT_SECRET=
+  postgres:
+    image: postgres:latest
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Aidosmaidos2003123
+      POSTGRES_DB: testik
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+volumes:
+  pgdata:
